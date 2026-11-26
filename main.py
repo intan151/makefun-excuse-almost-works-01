@@ -28,7 +28,8 @@ def main() -> None:
     assert written.strip(), "entry is only whitespace"
     assert "\n" not in written, "entry must be a single line"
     assert len(written.split()) <= 20, "entry over 20 words"
-    print(ENTRY)
+    assert "  " not in written, "entry has a double space (reads rehearsed)"
+    print(f"{ENTRY} [{len(written.split())} words, {len(written)} chars]")
 
 
 if __name__ == "__main__":
